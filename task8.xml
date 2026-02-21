@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+
+    <book>
+        <title>Programming in ANSI C</title>
+        <author>Dennis Ritchie</author>
+        <genre>Programming</genre>
+        <price>350</price>
+        <published>01/01/1978</published>
+    </book>
+
+    <book>
+        <title>Cloud Computing: Principles and Paradigms</title>
+        <author>Rajkumar Buyya</author>
+        <genre>Technology</genre>
+        <price>550</price>
+        <published>15/05/2013</published>
+    </book>
+
+    <book>
+        <title>Java: The Complete Reference</title>
+        <author>Herbert Schildt</author>
+        <genre>Programming</genre>
+        <price>480</price>
+        <published>10/06/2014</published>
+    </book>
+
+    <book>
+        <title>Data Structures and Algorithms Made Easy</title>
+        <author>Narasimha Karumanchi</author>
+        <genre>Computer Science</genre>
+        <price>620</price>
+        <published>20/08/2017</published>
+    </book>
+
+    <book>
+        <title>Computer Organization and Architecture</title>
+        <author>Morris Mano</author>
+        <genre>Computer Architecture</genre>
+        <price>500</price>
+        <published>12/03/1993</published>
+    </book>
+
+    <book>
+        <title>Internet Technologies and Web Design</title>
+        <author>Douglas Comer</author>
+        <genre>Networking</genre>
+        <price>450</price>
+        <published>18/09/2015</published>
+    </book>
+
+    <book>
+        <title>Operating System Concepts</title>
+        <author>Abraham Silberschatz</author>
+        <genre>System Software</genre>
+        <price>700</price>
+        <published>05/01/2018</published>
+    </book>
+
+    <book>
+        <title>Database System Concepts</title>
+        <author>Henry Korth</author>
+        <genre>Database</genre>
+        <price>650</price>
+        <published>25/02/2019</published>
+    </book>
+
+    <book>
+        <title>Software Engineering: A Practitioner's Approach</title>
+        <author>Ian Sommerville</author>
+        <genre>Software Development</genre>
+        <price>600</price>
+        <published>30/07/2016</published>
+    </book>
+
+</catalog>

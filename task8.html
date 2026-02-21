@@ -1,0 +1,206 @@
+<!--Book Catalog - XML to JSON-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Catalog</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            margin: 0;
+            padding: 0;
+        }
+        h2 {
+            text-align: center;
+            padding: 20px;
+            color: #333;
+        }
+        .filter-section {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 2px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        select, input {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 5px;
+            border: 1px solid #4CAF50;
+            width: 200px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 8px;
+            border-radius: 5px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #75ec7b;
+        }
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+        }
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2><b>BOOK CATALOG</b></h2>
+
+<div class="filter-section">
+
+    <select id="genreFilter">
+        <option value="">All Genres</option>
+        <option value="Programming">Programming</option>
+        <option value="Technology">Technology</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="Computer Architecture">Computer Architecture</option>
+        <option value="Networking">Networking</option>
+        <option value="System Software">System Software</option>
+        <option value="Database">Database</option>
+        <option value="Software Development">Software Development</option>
+    </select>
+
+    <input type="text" id="authorFilter" placeholder="Search by Author Name">
+    <input type="number" id="maxPrice" placeholder="Maximum Price">
+
+    <button id="filterBtn">Filter</button>
+    <button id="resetBtn">Reset</button>
+
+</div>
+
+<table id="bookTable">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Price (₹)</th>
+            <th>Publication Date</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+<footer>
+    © 2026 Book Catalog Project | XML • JSON • jQuery
+</footer>
+
+<script>
+
+    var booksArray = [];
+
+    $(document).ready(function () {
+
+        $.ajax({
+            url: "task8.xml",
+            dataType: "xml",
+            success: function (xml) {
+
+                $(xml).find("book").each(function () {
+
+                    var book = {
+                        title: $(this).find("title").text(),
+                        author: $(this).find("author").text(),
+                        genre: $(this).find("genre").text(),
+                        price: parseInt($(this).find("price").text()),
+                        published: $(this).find("published").text()
+                    };
+
+                    booksArray.push(book);
+                });
+
+                displayBooks(booksArray);
+            }
+        });
+
+        $("#filterBtn").click(function () {
+            filterBooks();
+        });
+
+        $("#resetBtn").click(function () {
+            $("#genreFilter").val("");
+            $("#authorFilter").val("");
+            $("#maxPrice").val("");
+            displayBooks(booksArray);
+        });
+
+    });
+
+    function displayBooks(data) {
+
+        var rows = "";
+
+        for (var i = 0; i < data.length; i++) {
+            rows += "<tr>";
+            rows += "<td>" + data[i].title + "</td>";
+            rows += "<td>" + data[i].author + "</td>";
+            rows += "<td>" + data[i].genre + "</td>";
+            rows += "<td>" + data[i].price + "</td>";
+            rows += "<td>" + data[i].published + "</td>";
+            rows += "</tr>";
+        }
+
+        $("#bookTable tbody").html(rows);
+    }
+
+    function filterBooks() {
+
+        var selectedGenre = $("#genreFilter").val();
+        var authorText = $("#authorFilter").val().toLowerCase();
+        var maxPrice = $("#maxPrice").val();
+
+        var filtered = booksArray.filter(function (book) {
+
+            var genreMatch = (selectedGenre === "" || book.genre === selectedGenre);
+            var authorMatch = (authorText === "" || book.author.toLowerCase().includes(authorText));
+            var priceMatch = (maxPrice === "" || book.price <= maxPrice);
+
+            return genreMatch && authorMatch && priceMatch;
+        });
+
+        displayBooks(filtered);
+    }
+
+</script>
+
+</body>
+</html>
