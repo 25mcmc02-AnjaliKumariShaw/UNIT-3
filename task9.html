@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Form using JSON</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body{
+            font-family: Arial;
+            background-color:#e594c3;
+        }
+        h2{
+            color:#5f364f;
+            text-align:center;
+        }
+        .form-container{
+            width:350px;
+            margin:50px auto;
+            padding:20px;
+            background:white;
+            border-radius:8px;
+            box-shadow:0 0 10px gray;
+        }
+        label{
+            font-weight:bold;
+        }
+        input, select{
+            width:100%;
+            padding:6px;
+            margin:5px 0 10px 0;
+        }
+        .error{
+            color:red;
+            font-size:12px;
+        }
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background: #5f364f;
+            color: white;
+            border: none; 
+            border-radius: 5px;
+            font-weight:bold;
+}
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Registration Form</h2>
+    <form id="myForm"></form>
+</div>
+
+<script>
+$(document).ready(function(){
+
+    // JSON structure for form
+    var formData = [
+        {label:"Name", type:"text", id:"name"},
+        {label:"Email", type:"email", id:"email"},
+        {label:"Password", type:"password", id:"password"},
+        {label:"Country", type:"select", id:"country",
+            options:["India","USA","UK"]
+        }
+    ];
+
+    // Build form dynamically
+    $.each(formData, function(index, field){
+        $("#myForm").append("<label>"+field.label+"</label>");
+
+        if(field.type == "select"){
+            var select = $("<select id='"+field.id+"'></select>");
+            $.each(field.options, function(i, option){
+                select.append("<option value='"+option+"'>"+option+"</option>");
+            });
+            $("#myForm").append(select);
+        } else {
+            $("#myForm").append("<input type='"+field.type+"' id='"+field.id+"'>");
+        }
+
+        $("#myForm").append("<div class='error' id='"+field.id+"Error'></div>");
+    });
+
+    // Extra State dropdown (hidden initially)
+    $("#myForm").append("<div id='stateDiv' style='display:none;'>\
+        <label>State</label>\
+        <select id='state'>\
+            <option>California</option>\
+            <option>Texas</option>\
+            <option>New York</option>\
+        </select>\
+    </div>");
+
+    $("#myForm").append("<button type='submit'>Submit</button>");
+
+    // Show state if USA selected
+    $("#country").change(function(){
+        if($(this).val() == "USA"){
+            $("#stateDiv").slideDown();
+        } else {
+            $("#stateDiv").slideUp();
+        }
+    });
+
+    // Form validation
+    $("#myForm").submit(function(e){
+        e.preventDefault();
+        var valid = true;
+
+        $(".error").text("");
+
+        if($("#name").val() == ""){
+            $("#nameError").text("Name is required");
+            valid = false;
+        }
+
+        var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if(!$("#email").val().match(emailPattern)){
+            $("#emailError").text("Enter valid email id");
+            valid = false;
+        }
+
+        if($("#password").val().length < 6){
+            $("#passwordError").text("Password must be 6 characters");
+            valid = false;
+        }
+
+        if(valid){
+            alert("Form Submitted Successfully!");
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

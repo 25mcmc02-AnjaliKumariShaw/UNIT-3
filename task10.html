@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Glam Studio - Makeup Artist</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #fff0f5;
+        }
+        header {
+            background: linear-gradient(to right, #ff69b4, #ff1493);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+        header p {
+            margin: 5px 0 0;
+        }
+        /* Navigation */
+        .tab-menu {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            background: #bdeb3e;
+        }
+
+        .tab-menu li {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            color: rgb(112, 48, 196);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .tab-menu li:hover {
+            background: #ff69b4;
+        }
+
+        .active-tab {
+            background: white;
+            color: #ff1493;
+        }
+        .content {
+            padding: 40px;
+            background: white;
+            min-height: 350px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        h2 {
+            color: #ff1493;
+        }
+
+        .service-box {
+            background: #ffe4ec;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .contact-form button {
+            background: #5f36bf;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background: #ff69b4;
+        }
+        footer {
+            background: #ff1493;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Glam Studio</h1>
+    <p>Professional Makeup Artist</p>
+</header>
+
+<ul class="tab-menu">
+    <li data-tab="home">Home</li>
+    <li data-tab="about">About</li>
+    <li data-tab="services">Services</li>
+    <li data-tab="contact">Contact</li>
+</ul>
+
+<div class="content">
+
+    <div id="home" class="tab-content">
+        <h2>Welcome to Glam Studio</h2>
+        <p>
+            We specialize in bridal, party, and fashion makeup.
+            Our goal is to enhance your natural beauty and make you feel confident.
+        </p>
+        <p>
+            Book your appointment today and experience a glamorous transformation!
+        </p>
+    </div>
+
+    <div id="about" class="tab-content">
+        <h2>About the Artist</h2>
+        <p>
+            Hi! I'm a certified professional makeup artist with 5+ years of experience.
+            I have worked with brides, models, and clients for special occasions.
+        </p>
+        <p>
+            I use premium quality products to ensure flawless and long-lasting makeup.
+        </p>
+        <p style="color:rgb(229, 33, 89);">-- Anjali kumari shaw</p>
+    </div>
+
+    <div id="services" class="tab-content">
+        <h2>Our Services</h2>
+
+        <div class="service-box">
+            <strong>Bridal Makeup</strong>
+            <p>Complete bridal package with HD makeup and hairstyling.</p>
+        </div>
+
+        <div class="service-box">
+            <strong>Party Makeup</strong>
+            <p>Perfect glam look for birthdays, receptions, and events.</p>
+        </div>
+
+        <div class="service-box">
+            <strong>Photoshoot Makeup</strong>
+            <p>Professional makeup for fashion and portfolio shoots.</p>
+        </div>
+    </div>
+
+    <div id="contact" class="tab-content">
+        <h2>Contact Us</h2>
+        <p>Book your appointment now:</p>
+
+        <div class="contact-form">
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea rows="4" placeholder="Your Message"></textarea>
+            <button>Book Appointment</button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Glam Studio | Follow us on Instagram @glamstudio</p>
+</footer>
+
+<script>
+
+/* Custom jQuery Plugin */
+(function($){
+
+    $.fn.makeupTabs = function(options){
+
+        var settings = $.extend({
+            activeClass: "active-tab",
+            speed: 500,
+            defaultTab: 0
+        }, options);
+
+        var tabs = $(".tab-menu li");
+        var contents = $(".tab-content");
+
+        function showTab(index){
+            tabs.removeClass(settings.activeClass);
+            contents.hide();
+
+            $(tabs[index]).addClass(settings.activeClass);
+            $(contents[index]).fadeIn(settings.speed);
+
+            var tabId = $(tabs[index]).data("tab");
+            window.location.hash = tabId;
+        }
+
+        // Click event
+        tabs.click(function(){
+            showTab($(this).index());
+        });
+
+        // Keyboard navigation
+        $(document).keydown(function(e){
+            var currentIndex = tabs.index($("." + settings.activeClass));
+
+            if(e.keyCode == 37 && currentIndex > 0){
+                showTab(currentIndex - 1);
+            }
+
+            if(e.keyCode == 39 && currentIndex < tabs.length - 1){
+                showTab(currentIndex + 1);
+            }
+        });
+
+        // Load from URL hash
+        var hash = window.location.hash.substring(1);
+        var hashTab = tabs.filter("[data-tab='" + hash + "']");
+
+        if(hashTab.length){
+            showTab(hashTab.index());
+        } else {
+            showTab(settings.defaultTab);
+        }
+    };
+
+})(jQuery);
+
+
+// Initialize Plugin
+$(document).ready(function(){
+    $("body").makeupTabs({
+        activeClass: "active-tab",
+        speed: 600,
+        defaultTab: 0
+    });
+});
+
+</script>
+
+</body>
+</html>
